@@ -1,0 +1,72 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js / Frontend build outputs
+web/.next/
+web/out/
+.next/
+out/
+
+# NestJS / Backend build outputs
+server/dist/
+dist/
+build/
+
+# Testing & coverage
+coverage/
+*.lcov
+
+# Environment variables & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Prisma & local database files
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript & build caches
+*.tsbuildinfo
+.turbo/
+.eslintcache
+
+# Docker local data / volumes (if mounted locally)
+.docker/
+pgdata/
+redis-data/
+osrm-data/
+
+# Uploaded files / temporary files
+uploads/
+tmp/
+temp/
+
+# Deployment
+.vercel/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor folders
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Design references
+awesome-design-md-main/
