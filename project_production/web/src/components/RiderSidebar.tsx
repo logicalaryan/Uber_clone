@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+export type PaymentOption = "cash" | "online_mock_up";
+
 export interface RideOption {
   id: "bike" | "auto" | "car";
   name: string;
@@ -9,22 +11,50 @@ export interface RideOption {
   price: number;
 }
 
-const RIDE_OPTIONS: RideOption[] = [
+const AVAILABLE_RIDES: RideOption[] = [
   { id: "bike", name: "Bike", price: 70 },
   { id: "auto", name: "Auto", price: 120 },
   { id: "car", name: "Car", eta: "4 min away", price: 190 },
 ];
 
-export default function RiderSidebar() {
-  const [pickup, setPickup] = useState("KIIT Campus");
-  const [drop, setDrop] = useState("Bhubaneswar Station");
-  const [selectedRide, setSelectedRide] = useState<RideOption["id"]>("car");
-  const [paymentMethod, setPaymentMethod] = useState<"cash" | "online_mock_up">("cash");
+const PAYMENT_OPTIONS: { value: PaymentOption; label: string }[] = [
+  { value: "cash", label: "Cash" },
+  { value: "online_mock_up", label: "Online (mock_up)" },
+];
 
-  const handleRequestRide = () => {
-    const ride = RIDE_OPTIONS.find((item) => item.id === selectedRide);
-    if (!ride) return;
-    console.log("Ride requested:", { pickup, drop, ride, paymentMethod });
+export default function RideBookingSidebar() {
+  const [pickupLocation, setPickupLocation] = useState("KIIT Campus");
+  const [dropLocation, setDropLocation] = useState("Bhubaneswar Station");
+  const [selectedVehicleId, setSelectedVehicleId] = useState<RideOption["id"]>("car");
+  const [selectedPayment, setSelectedPayment] = useState<PaymentOption>("cash");
+
+  const updatePickupLocation = (value: string) => {
+    setPickupLocation(value);
+  };
+
+  const updateDropLocation = (value: string) => {
+    setDropLocation(value);
+  };
+
+  const selectRideVehicle = (vehicleId: RideOption["id"]) => {
+    setSelectedVehicleId(vehicleId);
+  };
+
+  const changePaymentOption = (payment: PaymentOption) => {
+    setSelectedPayment(payment);
+  };
+
+  const submitRideBookingRequest = () => {
+    if (!pickupLocation.trim() || !dropLocation.trim()) return;
+    const chosenRide = AVAILABLE_RIDES.find((ride) => ride.id === selectedVehicleId);
+    if (!chosenRide) return;
+
+    console.log("Ride booking requested:", {
+      pickupLocation,
+      dropLocation,
+      chosenRide,
+      selectedPayment,
+    });
   };
 
   return (
@@ -38,8 +68,8 @@ export default function RiderSidebar() {
           Pickup
           <input
             type="text"
-            value={pickup}
-            onChange={(e) => setPickup(e.target.value)}
+            value={pickupLocation}
+            onChange={(e) => updatePickupLocation(e.target.value)}
             placeholder="Enter pickup location"
             className="w-full rounded-lg border border-neutral-300 px-3.5 py-2.5 text-sm text-neutral-900 outline-none focus:border-neutral-950"
           />
@@ -49,8 +79,8 @@ export default function RiderSidebar() {
           Drop
           <input
             type="text"
-            value={drop}
-            onChange={(e) => setDrop(e.target.value)}
+            value={dropLocation}
+            onChange={(e) => updateDropLocation(e.target.value)}
             placeholder="Enter drop location"
             className="w-full rounded-lg border border-neutral-300 px-3.5 py-2.5 text-sm text-neutral-900 outline-none focus:border-neutral-950"
           />
@@ -58,13 +88,13 @@ export default function RiderSidebar() {
       </div>
 
       <div className="flex flex-col gap-2.5">
-        {RIDE_OPTIONS.map((option) => {
-          const isSelected = option.id === selectedRide;
+        {AVAILABLE_RIDES.map((option) => {
+          const isSelected = option.id === selectedVehicleId;
           return (
             <button
               key={option.id}
               type="button"
-              onClick={() => setSelectedRide(option.id)}
+              onClick={() => selectRideVehicle(option.id)}
               className={`flex w-full items-center justify-between rounded-lg border px-4 py-3 text-sm transition-colors ${
                 isSelected
                   ? "border-2 border-neutral-950 bg-neutral-50 font-semibold"
@@ -86,21 +116,23 @@ export default function RiderSidebar() {
       <label className="flex w-full items-center justify-between rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm">
         <span className="text-neutral-700">Payment options</span>
         <select
-          value={paymentMethod}
-          onChange={(e) =>
-            setPaymentMethod(e.target.value as "cash" | "online_mock_up")
-          }
+          value={selectedPayment}
+          onChange={(e) => changePaymentOption(e.target.value as PaymentOption)}
           className="cursor-pointer bg-transparent font-semibold text-neutral-950 outline-none"
         >
-          <option value="cash">Cash</option>
-          <option value="online_mock_up">Online (mock_up)</option>
+          {PAYMENT_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
         </select>
       </label>
 
       <button
         type="button"
-        onClick={handleRequestRide}
-        className="w-full rounded-lg bg-neutral-950 px-4 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+        onClick={submitRideBookingRequest}
+        disabled={!pickupLocation.trim() || !dropLocation.trim()}
+        className="w-full rounded-lg bg-neutral-950 px-4 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
       >
         Request ride
       </button>

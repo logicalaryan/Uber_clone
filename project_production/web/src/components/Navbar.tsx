@@ -10,7 +10,7 @@ interface NavbarProps {
   links?: NavbarLink[];
 }
 
-const DEFAULT_LINKS: Record<NonNullable<NavbarProps["role"]>, NavbarLink[]> = {
+const ROLE_NAV_LINKS: Record<NonNullable<NavbarProps["role"]>, NavbarLink[]> = {
   rider: [
     { label: "Ride history", href: "/rider/history" },
     { label: "Profile", href: "/rider/profile" },
@@ -26,8 +26,8 @@ const DEFAULT_LINKS: Record<NonNullable<NavbarProps["role"]>, NavbarLink[]> = {
   ],
 };
 
-export default function Navbar({ role = "rider", links }: NavbarProps) {
-  const navLinks = links ?? DEFAULT_LINKS[role];
+export default function RideAppNavbar({ role = "rider", links }: NavbarProps) {
+  const navLinks = links ?? ROLE_NAV_LINKS[role];
 
   return (
     <header className="w-full bg-neutral-950 text-white">
