@@ -23,8 +23,8 @@ const PAYMENT_OPTIONS: { value: PaymentOption; label: string }[] = [
 ];
 
 export default function RideBookingSidebar() {
-  const [pickupLocation, setPickupLocation] = useState("KIIT Campus");
-  const [dropLocation, setDropLocation] = useState("Bhubaneswar Station");
+  const [pickupLocation, setPickupLocation] = useState("");
+  const [dropLocation, setDropLocation] = useState("");
   const [selectedVehicleId, setSelectedVehicleId] = useState<RideOption["id"]>("car");
   const [selectedPayment, setSelectedPayment] = useState<PaymentOption>("cash");
 
