@@ -19,7 +19,7 @@ export default function RiderSidebar() {
   const [pickup, setPickup] = useState("KIIT Campus");
   const [drop, setDrop] = useState("Bhubaneswar Station");
   const [selectedRide, setSelectedRide] = useState<RideOption["id"]>("car");
-  const [paymentMethod, setPaymentMethod] = useState<"Cash" | "Mock Pay">("Cash");
+  const [paymentMethod, setPaymentMethod] = useState<"cash" | "online_mock_up">("cash");
 
   const handleRequestRide = () => {
     const ride = RIDE_OPTIONS.find((item) => item.id === selectedRide);
@@ -83,16 +83,19 @@ export default function RiderSidebar() {
         })}
       </div>
 
-      <button
-        type="button"
-        onClick={() =>
-          setPaymentMethod((prev) => (prev === "Cash" ? "Mock Pay" : "Cash"))
-        }
-        className="flex w-full items-center justify-between rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm transition-colors hover:border-neutral-500"
-      >
-        <span className="text-neutral-700">Payment</span>
-        <span className="font-semibold text-neutral-950">{paymentMethod}</span>
-      </button>
+      <label className="flex w-full items-center justify-between rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm">
+        <span className="text-neutral-700">Payment options</span>
+        <select
+          value={paymentMethod}
+          onChange={(e) =>
+            setPaymentMethod(e.target.value as "cash" | "online_mock_up")
+          }
+          className="cursor-pointer bg-transparent font-semibold text-neutral-950 outline-none"
+        >
+          <option value="cash">Cash</option>
+          <option value="online_mock_up">Online (mock_up)</option>
+        </select>
+      </label>
 
       <button
         type="button"
