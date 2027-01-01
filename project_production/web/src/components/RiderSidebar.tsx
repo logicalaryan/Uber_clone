@@ -22,6 +22,11 @@ const PAYMENT_OPTIONS: { value: PaymentOption; label: string }[] = [
   { value: "online_mock_up", label: "Online (mock_up)" },
 ];
 
+const SAVED_PLACES: { id: "home" | "work"; label: string; address: string }[] = [
+  { id: "home", label: "Home", address: "KIIT Campus" },
+  { id: "work", label: "Work", address: "Bhubaneswar Station" },
+];
+
 export default function RideBookingSidebar() {
   const [pickupLocation, setPickupLocation] = useState("");
   const [dropLocation, setDropLocation] = useState("");
@@ -30,6 +35,10 @@ export default function RideBookingSidebar() {
 
   const updatePickupLocation = (value: string) => {
     setPickupLocation(value);
+  };
+
+  const fillSavedPlace = (address: string) => {
+    setPickupLocation(address);
   };
 
   const updateDropLocation = (value: string) => {
@@ -62,6 +71,20 @@ export default function RideBookingSidebar() {
       <h1 className="text-2xl font-bold tracking-tight text-neutral-950">
         Where to?
       </h1>
+
+      <div className="flex items-center gap-2">
+        {SAVED_PLACES.map((place) => (
+          <button
+            key={place.id}
+            type="button"
+            onClick={() => fillSavedPlace(place.address)}
+            className="flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-4 py-1.5 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-950 hover:bg-neutral-50"
+          >
+            <span aria-hidden="true">{place.id === "home" ? "⌂" : "💼"}</span>
+            {place.label}
+          </button>
+        ))}
+      </div>
 
       <div className="flex flex-col gap-4">
         <label className="flex flex-col gap-1.5 text-sm font-medium text-neutral-700">
