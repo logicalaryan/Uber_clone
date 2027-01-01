@@ -68,5 +68,13 @@ desktop.ini
 *.swp
 *.swo
 
-# Design references
+# Design references & local mock images
 awesome-design-md-main/
+Images_ui_mock/logout.jpg
+
+# Personal planning & AI instruction notes (keep readme.md)
+Tokensave.md
+steps.md
+arcitecture.md
+endpoints.md
+tech_stack.md
