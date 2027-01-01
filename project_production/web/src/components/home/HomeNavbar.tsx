@@ -5,7 +5,7 @@ export default function HomeNavbar() {
     <header className="w-full bg-black text-white">
       <nav
         aria-label="Home navigation"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6"
+        className="flex h-16 w-full items-center justify-between px-6"
       >
         <div className="flex items-center gap-6">
           <Link href="/" className="text-xl font-bold tracking-tight text-white">
